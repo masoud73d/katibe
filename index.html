@@ -369,6 +369,84 @@ html.dark #modalBody h4{color:#bfd4ca!important}
 @media(max-width:700px){main{padding:15px 13px 38px!important;gap:17px!important}.hero-panel{border-radius:24px!important;padding:21px 16px!important}.hero-panel:after{inset:8px;border-radius:18px}.hero-panel>.relative.z-10{grid-template-columns:1fr!important;grid-template-areas:"meta" "title" "art" "intro"!important;row-gap:12px!important}.hero-panel h1{font-size:31px!important}.hero-panel>.relative.z-10>.w-full.max-w-md{max-width:340px!important;margin:2px auto!important}.hero-panel>.relative.z-10>.w-full.flex.flex-col{margin-top:4px!important;padding-top:14px!important}.hero-panel p{font-size:12px!important}main>section[aria-label="جستجو و پالایش مدخل‌ها"]{padding:13px!important;border-radius:21px!important}#entriesGrid{grid-template-columns:1fr!important;gap:14px!important}.script-card{padding:15px!important}#categoryFilters{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:3px 1px 8px;scrollbar-width:none}#categoryFilters::-webkit-scrollbar{display:none}#detailModal{padding:8px!important}#detailModal>div{max-height:92dvh!important;border-radius:22px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+/* KATIBE — warm ivory parchment + artwork overflow correction */
+html.light body{
+ background:#faf7ef!important;
+ background-image:radial-gradient(ellipse at 82% 0%,rgba(226,216,190,.25),transparent 44%),linear-gradient(180deg,#fffdf8 0%,#f8f4e9 100%)!important;
+ color:#38372f!important
+}
+header.sticky{background:rgba(255,253,248,.91)!important;border-bottom:1px solid #eee6d6!important;box-shadow:0 3px 18px rgba(90,76,52,.045)!important}
+header button:first-child>div:first-child{background:linear-gradient(145deg,#fffdf7,#f0e7d4)!important;color:#806e4e!important;border:1px solid #e8dcc5!important}
+main{background:transparent!important}
+.hero-panel{
+ background:linear-gradient(125deg,#fffefa 0%,#fbf6e9 62%,#f4ecd9 100%)!important;
+ border:1px solid #eee3ce!important;
+ box-shadow:0 12px 36px rgba(108,91,59,.065),inset 0 1px #fff!important;
+ color:#494438!important
+}
+.hero-panel:after{border-color:rgba(177,151,105,.17)!important}
+.hero-panel .divine-beam{background:radial-gradient(ellipse at 78% 45%,rgba(226,210,174,.22),transparent 60%)!important}
+.hero-panel h1,.hero-title-text{color:#554b38!important;text-shadow:none!important}
+.hero-panel p{color:#77705f!important}
+.hero-panel .text-obsidian-800{color:#827967!important}
+.hero-panel .text-amberstone-700{color:#9a8054!important}
+.hero-panel .border-t{border-color:#eee3d1!important}
+.hero-panel>.relative.z-10>.w-full.max-w-md{
+ background:linear-gradient(145deg,#fffdf8,#f4ecd9)!important;
+ border:1px solid #ece1cc!important;
+ box-shadow:inset 0 1px #fff,0 12px 26px rgba(113,94,58,.07)!important
+}
+#heroTotalBadge{background:#f5eddd!important;color:#8a744d!important;border-color:#e9dcc2!important}
+#themeToggleBtn{background:#f7f0e2!important;color:#756344!important;border-color:#e9ddc7!important}
+main>section[aria-label="جستجو و پالایش مدخل‌ها"]{
+ background:rgba(255,254,250,.94)!important;border:1px solid #eee6d8!important;
+ box-shadow:0 8px 26px rgba(105,88,57,.055)!important
+}
+#searchInput{background:#fffefa!important;border-color:#eee5d7!important;color:#494438!important}
+#categoryFilters button{box-shadow:0 1px 2px rgba(94,77,49,.035)!important}
+.script-card{
+ background:linear-gradient(155deg,#fffefa 0%,#fcf8ef 100%)!important;
+ border:1px solid #eee6d8!important;
+ box-shadow:0 5px 18px rgba(105,88,57,.055)!important
+}
+.script-card:hover{box-shadow:0 12px 28px rgba(105,88,57,.09)!important;border-color:#e4d7bd!important}
+.script-card:before{background:linear-gradient(90deg,transparent,#d8c49c,#c9d2c2,transparent)!important}
+.script-card h3{color:#4b4538!important}
+.script-card .text-amberstone-700{color:#947c53!important}
+.script-card .border-t{border-color:#eee6d8!important}
+/* Keep each tablet illustration strictly inside its own card */
+.script-card [class~="h-36"]{
+ width:100%!important;max-width:100%!important;height:144px!important;
+ min-width:0!important;overflow:hidden!important;position:relative!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:space-between!important;padding:10px!important;
+ border-radius:18px!important;background:linear-gradient(145deg,#f8f1e2,#f2ead8)!important;
+ border:1px solid #e9dec8!important
+}
+.script-card [class~="h-36"]>div{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ flex:1 1 auto!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;overflow:hidden!important;margin:0!important
+}
+.script-card [class~="h-36"]>div>svg:not(:first-child),
+.script-card [class~="h-36"]>div svg{
+ display:block!important;width:min(100%,240px)!important;max-width:100%!important;
+ height:auto!important;max-height:76px!important;object-fit:contain!important;flex:0 1 auto!important
+}
+.script-card [class~="h-36"]>svg{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:100%!important;pointer-events:none!important
+}
+.script-card [class~="h-36"]>span{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#detailModal>div{border-color:#eee4d2!important}
+#modalBody h4{color:#907b54!important}
+#modalBody h4:before{background:linear-gradient(#c9b181,#d6dfd0)!important}
+@media(max-width:700px){
+ .script-card [class~="h-36"]{height:136px!important}
+ .script-card [class~="h-36"]>div svg{max-height:68px!important}
+}
+
 </style>
 </head>
 <body class="antialiased selection:bg-amberstone-500 selection:text-white">
