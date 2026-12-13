@@ -3104,6 +3104,7 @@ html.dark .script-card .w-full.mb-3\.5{
             }).join('');
         }
 
+        let katibeDetailHistoryEntry = false;
         function openDetailModal(id) {
             const item = writingSystemsData.find(x => x.id === id);
             if (!item) return;
@@ -3200,13 +3201,42 @@ html.dark .script-card .w-full.mb-3\.5{
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            if (!katibeDetailHistoryEntry) {
+                try {
+                    history.pushState({ katibeDetail: true }, '', location.href);
+                    katibeDetailHistoryEntry = true;
+                } catch (error) {}
+            }
         }
 
-        function closeDetailModal() {
+        function closeDetailModal(fromHistory = false) {
             const modal = document.getElementById('detailModal');
+            if (!modal || modal.classList.contains('hidden')) return;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            if (!fromHistory && katibeDetailHistoryEntry) {
+                katibeDetailHistoryEntry = false;
+                try {
+                    if (history.state && history.state.katibeDetail) history.back();
+                } catch (error) {}
+            } else {
+                katibeDetailHistoryEntry = false;
+            }
         }
+
+        window.addEventListener('popstate', () => {
+            if (katibeDetailHistoryEntry) closeDetailModal(true);
+        });
+
+        // Native Android Back bridge: close the open inscription detail first.
+        window.__libraryHandleAndroidBack = function () {
+            const modal = document.getElementById('detailModal');
+            if (modal && !modal.classList.contains('hidden')) {
+                closeDetailModal();
+                return true;
+            }
+            return false;
+        };
 
         function resetFilters() {
             currentCategory = 'all';
