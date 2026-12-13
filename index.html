@@ -532,6 +532,43 @@ html.dark #modalBody h4{color:#8ed2c3!important}
  .script-card [class~="h-36"]>div svg{height:42px!important;max-height:42px!important;max-width:150px!important}
 }
 
+
+/* KATIBE — wide, readable inscription glyphs (no miniature tablet frame) */
+.script-card .w-full.mb-3\.5{
+ padding:8px 10px!important;margin:0 0 12px!important;border-radius:18px!important;
+ background:linear-gradient(110deg,#e7f5f0 0%,#edf1fa 55%,#fff0e9 100%)!important;
+ border:1px solid #dce9e5!important;overflow:hidden!important
+}
+.inscription-artwork{
+ width:100%!important;height:126px!important;min-height:126px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:8px 12px!important;margin:0!important;overflow:hidden!important;
+ border:0!important;border-radius:12px!important;background:transparent!important;
+ box-shadow:none!important
+}
+.inscription-glyphs{
+ width:100%!important;height:100%!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;overflow:hidden!important
+}
+.inscription-glyphs svg{
+ display:block!important;width:100%!important;max-width:560px!important;
+ height:100%!important;max-height:104px!important;object-fit:contain!important;
+ overflow:visible!important
+}
+.inscription-artwork-large{height:170px!important;min-height:170px!important}
+.inscription-artwork-large .inscription-glyphs svg{max-height:145px!important;max-width:720px!important}
+html.dark .script-card .w-full.mb-3\.5{
+ background:linear-gradient(110deg,#263f40 0%,#303849 58%,#46383d 100%)!important;
+ border-color:#405b59!important
+}
+@media(max-width:700px){
+ .script-card .w-full.mb-3\.5{padding:5px 7px!important;margin-bottom:10px!important}
+ .inscription-artwork{height:112px!important;min-height:112px!important;padding:5px 7px!important}
+ .inscription-glyphs svg{max-height:96px!important;max-width:100%!important}
+ .inscription-artwork-large{height:145px!important;min-height:145px!important}
+ .inscription-artwork-large .inscription-glyphs svg{max-height:128px!important}
+}
+
 </style>
 </head>
 <body class="antialiased selection:bg-amberstone-500 selection:text-white">
@@ -1297,36 +1334,11 @@ html.dark #modalBody h4{color:#8ed2c3!important}
 
         // ساخت کادر تصویر در بالای هر کارت و مودال
         function createInscriptionArtwork(item, isLarge = false) {
-            const heightClass = isLarge ? 'h-44 sm:h-52' : 'h-36';
-            const styleLabels = {
-                clay: 'لوح گِلی باستانی',
-                stone: 'سنگ‌نبشته تاریخی',
-                papyrus: 'دست‌نوشته و طومار کهن',
-                jade: 'یادگار باستان‌شناسی',
-                fictional: 'طرح نظام ساختگی'
-            };
-            const labelText = !item.isHistorical ? styleLabels.fictional : (styleLabels[item.artStyle] || styleLabels.stone);
             const svgArtwork = getTailoredScriptSVG(item.id, isLarge);
-
             return `
-            <div class="relative w-full ${heightClass} rounded-xl overflow-hidden border border-amberstone-600/35 dark:border-cream-300/25 bg-parchment-200/90 dark:bg-obsidian-850 flex flex-col items-center justify-between p-2.5 text-center select-none">
-                <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-40 text-amberstone-700 dark:text-cream-300" viewBox="0 0 400 180" preserveAspectRatio="none">
-                    <rect x="6" y="6" width="388" height="168" rx="9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 3"/>
-                </svg>
-
-                <span class="relative z-10 text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-white/85 dark:bg-obsidian-950/85 text-obsidian-950 dark:text-cream-200 border border-amberstone-600/25 dark:border-cream-300/20">
-                    ${labelText}
-                </span>
-
-                <div class="relative z-10 flex items-center justify-center my-auto">
-                    ${svgArtwork}
-                </div>
-
-                <span class="relative z-10 text-[10px] font-medium text-obsidian-800 dark:text-cream-300/85 line-clamp-1 px-2">
-                    ${item.glyphCaption}
-                </span>
-            </div>
-            `;
+            <div class="inscription-artwork ${isLarge ? 'inscription-artwork-large' : ''}" role="img" aria-label="نماد نوشتاری ${item.title}">
+                <div class="inscription-glyphs">${svgArtwork}</div>
+            </div>`;
         }
 
         // ============================================================================
